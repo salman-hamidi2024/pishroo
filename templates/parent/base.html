@@ -1,0 +1,62 @@
+{% load static %}
+<!doctype html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="{% static '/vite.svg' %}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static './styles/app.css' %}">
+    <link rel="stylesheet" href="{% static 'scripts/jquery-3.7.1.min' %}">
+    <!-- link -->
+    <link rel="stylesheet" href="{% static './swiper/swiper.css' %}">
+    <!-- ==========================  DARK MODE SCRIPT ============================= -->
+</head>
+
+<body>
+    {% include 'partition/icons.html' %}
+    {% include 'partition/header.html' %}
+    {% if messages %}
+<div class="messages-container mr-4 fixed top-5 right-5 z-50 space-y-3">
+    {% for message in messages %}
+    <div class="message-box 
+                {% if message.tags == 'success' %} bg-green-500 text-white 
+                {% elif message.tags == 'error' %} bg-red-500 text-white 
+                {% else %} bg-blue-500 text-white {% endif %}
+                px-4 py-2 rounded-lg shadow-lg transition-opacity duration-500">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    setTimeout(() => {
+        document.querySelectorAll('.message-box').forEach(el => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 500); // بعد از fade حذف شه
+        });
+    }, 7000); // 7 ثانیه
+</script>
+{% endif %}
+
+
+    
+    {% block content %}
+        
+    {% endblock content %}
+        
+
+    {% include 'partition/footer.html' %}
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+    <div class="search-overlay"></div>
+
+    <script src="{% static './swiper/swiper.js' %}"></script>
+    <script src="{% static './scripts/app.js' %}"></script>
+    <script type="module" src="{% static './scripts/slider.js' %}"></script>
+    <script src="{% static './scripts/timer.js' %}"></script>
+</body>
+
+</html>

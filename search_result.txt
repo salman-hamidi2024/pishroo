@@ -1,0 +1,8 @@
+confirm-code.txt:9 ---> href="{% static " (has {%}، {} یا URL مطلق)
+confirm-code.txt:99 ---> src="{% static " (has {%}، {} یا URL مطلق)
+login.txt:9 ---> href="{% static " (has {%}، {} یا URL مطلق)
+login.txt:10 ---> href="{% static " (has {%}، {} یا URL مطلق)
+login.txt:81 ---> src="{% static " (has {%}، {} یا URL مطلق)
+signin.txt:8 ---> Updated href="{% static './styles/app.css' %}"
+signin.txt:9 ---> Updated href="{% static '../node_modules/swiper/swiper-bundle.css' %}"
+signin.txt:118 ---> Updated src="{% static './scripts/app.js' %}"

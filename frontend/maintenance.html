@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قالب فروشگاهی پیشرو</title>
+    <link rel="stylesheet" href="./styles/app.css">
+    <!-- link -->
+    <link rel="stylesheet" href="./swiper/swiper.css">
+    <!-- ==========================  DARK MODE SCRIPT ============================= -->
+    <script type="text/javascript">
+        if (
+            localStorage.theme === "dark" ||
+            (!("theme" in localStorage) &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+            document.documentElement.classList.add("dark");
+        } else {
+            document.documentElement.classList.remove("dark");
+        }
+    </script>
+</head>
+
+<body>
+ 
+    <section class="w-full h-screen flex flex-col items-center justify-center">
+        <img class="float-animation max-w-sm object-cover h-96 rounded-full" src="./images/svg/maintenance.svg" alt=""> 
+        <div class="flex flex-col justify-center items-center gap-y-2 mt-2">
+            <h2 class="font-DanaMedium text-2xl">سایت در حال بروزرسانی میباشد.</h2>
+            <a href="index.html" class="flex items-center gap-x-1  text-blue-400 hover:text-blue-500 transition-all">
+                ما به زودی باز خواهیم گشت!
+            </a>
+        </div>
+    </section>
+
+</body>
+
+</html>
